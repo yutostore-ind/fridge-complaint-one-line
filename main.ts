@@ -19,6 +19,9 @@ if (line.length < 1 || line.length > MAX_ENTRY_CHARS || !line.trim()) {
 if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry line must stay one line");
 }
+if (line.includes("\t") || line.includes("  ")) {
+  throw new Error("entry line must not contain tabs or double spaces");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line + "\n", "utf8");
